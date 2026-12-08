@@ -58,46 +58,49 @@ As noted in the background section above, this data dictionary applies only to t
 ## Column Definitions Table
 
 | **column name (alphabetical)** | **data type** | **unit** | **definition** |
-|----|----|----|----|
-| dataset_code | character varying | N/A | A three-character code made up of upper-case letters and numbers unique for each dataset in ref_dataset. Should always start with a letter and may or may not end with a number. Used as a short consistent abbreviation for the dataset, whereas dataset_name is longer and may be changed and refined over time. |
-| dataset_name | character varying | N/A | Name of the dataset from ref_dataset- a collection of data to which several individual data records (rows) belong. This is mainly used within IISD-ELA to define groups of data across different research fields but can also serve as a descriptive contextual definition within and outside of IISD-ELA data users. Internal database users should compare "dataset" against "data type" which is a broader category of classification. |
-| project_name | character varying | N/A | A name for a project that the data record is associated with (e.g. FOReSt). |
-| sample_num | character varying | N/A | For profiles done for chemistry profile sampling, this is a unique key in the format YYYYMMDD_XXX where XXX represents the chemistry sample ID. For recently updated records, this is most likely null. |
-| profile_id | character varying | N/A | The ID for the profile that has been used to make the thermocline (plan_therm_depth) calculations. It is mainly based on original_location_name if available or monitoring_location_name otherwise, and date, as well as other parameters as needed to distinguish each profile. |
-| monitoring_location_name | character varying | N/A | Name of sampled or surveyed geographic location at the IISD Experimental Lakes Area field site. The name consists of: \<location\> or \<location sublocation\> or \<location sublocation station\>. Location is typically the lake number (each lake is named with a number, representing the lake's geographical watershed), sublocation typically specifies LA for "lake" (or a basin, e.g. NB - north basin, or other), and station is usually CB ("centre buoy" - at about the deepest point of the lake). Some names do not have all three parts since a broader area is in question (e.g. for bathymetry, the entire lake, not just the centre buoy). |
-| year | double precision | N/A | Year that the sample was taken, in Central Time and in YYYY format. |
-| date | date | N/A | Date of sampling in Central Time and ISO format (YYYY-MM-DD). |
-| start_time | character varying | N/A | Time of field sampling in 24 hour and Central Time format (HH:MM). |
-| air_temperature | numeric | degrees celsius | Temperature in degrees celsius, of air. |
-| wind_speed_lower | numeric | kilometres per hour | The minimum wind speed, in kilometres per hour, measured over a thirty-second period. |
-| wind_speed_upper | numeric | kilometres per hour | The maximum wind speed, in kilometers per hour, measured over a thirty-second period. |
-| wind_direction | character varying | N/A | Wind direction determined by pointing a compass arrow into the wind and recorded in relation to the 4 cardinal points (N, NE, ENE). |
-| cloud_cover | numeric | N/A | Subjective cloud cover estimation by the observer on a scale of 0 to 10 (10 being 100% cloud cover). |
-| water_colour_secondary | character varying | N/A | Descriptor for the apparent dominant color of the white quadrants of the Secchi disk at 1/2 the Secchi depth. For example, for blue-green, blue is the descriptive secondary color, and green is the dominant color described as having a hint of blue. |
-| water_colour_dominant | character varying | N/A | The apparent dominant color of the white quadrants of the Secchi disk at 1/2 the Secchi depth. For example, for blue-green, green is the dominant color described as having a hint of blue. |
-| field_epilimnion | numeric | metres | For records in and after 2009, this is the last depth measured before a temperature change of greater than or equal to 1 degree Celsius per metre. This is calculated and entered in the field. |
+|---|---|---|---|
+| account | character varying | N/A | Username of IISD-ELA staff who added or most recently edited the data record in the postgres master database. This may be generated through bulk loads or manually updated as records are edited individually. |
+| air_temp_c | numeric | degrees celsius | Temperature in degrees celsius, of air. |
 | calculated_epilimnion | numeric | metres | This is the deepest isothermal (i.e., a region where the rate of temperature decrease is less than 1°C/m) depth above the region where the rate of temperature decrease is greater than or equal to 1°C/m. If there are two regions where the rate of temperature decrease is greater than or equal to 1°C/m, this is the deepest isothermal depth above the deeper region of the two. This is calculated by an FME workbench rather than entered in the field. |
-| false_epilimnion | numeric | metres | If there are two regions in the lake where the rate of temperature decrease is greater than or equal to 1°C/m, this is the deepest isothermal depth above the shallower region of the two (not a real epilimnion). This is calculated by an FME workbench rather than entered in the field. |
-| secchi_depth | numeric | metres | The depth at which the observer can no longer see the different quadrants of the Secchi disk, which is lowered into the water on the shaded side of the boat to measure water transparency. |
-| plan_therm_depth | numeric | metres | The planar depth at which the maximum rate of temperature decrease with respect to depth occurs. The rate of temperature decrease with respect to depth must be greater than or equal to 1 degree celcius per metre. |
-| epi_sample_start | numeric | metres | Lake surface (zero-metre depth). |
-| epi_sample_end | numeric | metres | Either 0.5 m above the thermal epilimnion or the depth of 1% of surface PAR when the thermal epilimnion extends beyond this depth by at least 0.5 m. Check epi_end_defn to see which scenario applies. |
-| met_sample_start | numeric | metres | The bottom of the thermal epilimnion. |
-| met_sample_end | numeric | metres | The depth at which 1% of surface PAR occurs. |
-| wave_height_upper | integer | centimetres | Crest height, in centimeters, for water wave. |
-| wave_height_lower | integer | centimetres | Trough height, in centimeters, for water wave. |
-| epi_end_defn | character varying | N/A | "1 pct light" if the integrated epilimnion sample end depth is defined as the depth of 1% surface PAR or "temperature" otherwise. |
 | chem_profile_done | character varying | N/A | Whether or not an extra profile was taken for the same location on the same day for chemistry profile sampling. |
-| method_sample_code | character varying | N/A | A short and unique code associated with a description of a method of sampling for data (i.e., how the physical sample was collected in the field). |
-| method_sample_desc | character varying | N/A | A short description of the method used to sample the data (collect the data, in a field or lab environment). |
+| cloud_cover_10 | numeric | N/A | Subjective cloud cover estimation by the observer on a scale of 0 to 10 (10 being 100% cloud cover). |
+| collected_by | character varying | N/A | Initials for primary person who collected the sample or data in the field (i.e. who did the field work), or the name of the crew that collected the data (e.g., 'hydrolim crew'). |
+| collection_authority_userid | character varying | N/A | The userid of the person who is the authority or manager over the record. Often this is different from who was in the field collecting the data. This is usually similar (though not confirmed directly connected) with the current data owner specified in the ref dataset table. An example of a collection authority: for much of HydroLiM data the collection authority used to be Ken Beaty but was then Ken Sandilands for more recent records, and now Paul Fafard for the most recent records. The name is typically listed as last name and first initial, e.g., SandilandsK. |
+| comments | character varying | N/A | Remarks about the record or its collection. |
+| dataset_code | character varying | N/A | A three-character code made up of upper-case letters and numbers unique for each dataset in ref_dataset. Should always start with a letter and may or may not end with a number. Used as a short consistent abbreviation for the dataset, whereas dataset_name is longer and may be changed and refined over time. |
+| dataset_name | character varying | N/A | Name of the dataset from ref_dataset, which is a collection of data to which several individual data records (rows) belong. This is mainly used within IISD-ELA to define groups of data across different research fields but can also serve as a descriptive contextual definition within and outside of IISD-ELA data users. Internal database users should compare "dataset" against "data type" which is a broader category of classification. |
+| date | date | N/A | Date of sampling in Central Time and ISO format (YYYY-MM-DD). |
+| epi_end_defn | character varying | N/A | 1 pct light if the integrated epilimnion sample end depth is defined as the depth of 1% surface PAR or "temperature" otherwise. |
+| epi_sample_end | numeric | metres | Either 0.5 m above the thermal epilimnion or the depth of 1% of surface PAR when the thermal epilimnion extends beyond this depth by at least 0.5 m. Check epi_end_defn to see which scenario applies. |
+| epi_sample_start | numeric | metres | Lake surface (zero-metre depth). |
+| false_epilimnion | numeric | metres | If there are two regions in the lake where the rate of temperature decrease is greater than or equal to 1°C/m, this is the deepest isothermal depth above the shallower region of the two (not a real epilimnion). This is calculated by an FME workbench rather than entered in the field. |
+| field_epilimnion | numeric | metres | For records in and after 2009, this is the last depth measured before a temperature change of greater than or equal to 1 degree Celsius per metre. This is calculated and entered in the field. |
 | gear_type_code | character varying | N/A | A three-digit code that refers to a specific gear type, typically starting with two capital letters and ending with one number. |
 | gear_type_desc | character varying | N/A | A short description of the type of gear (equipment used for sampling or surveying). |
-| collection_authority_userid | character varying | N/A | The userid of the person who is the authority or manager over the record. Often this is different from who was in the field collecting the data. This is usually similar (though not confirmed directly connected) with the current data owner specified in the ref dataset table. An example of a collection authority: for much of hydrolim data the collection authority used to be Ken Beaty but was then Ken Sandilands for more recent records, and now Paul Fafard for the most recent records. The name is typically listed as last name and first initial, e.g., SandilandsK. |
-| collected_by | character varying | N/A | Initials for primary person who collected the sample or data in the field (i.e. who did the field work), or the name of the crew that collected the data (e.g., 'hydrolim crew'). |
-| comments | character varying | N/A | Remarks about the record or its collection. |
+| met_sample_end | numeric | metres | The depth at which 1% of surface PAR occurs. |
+| met_sample_start | numeric | metres | The bottom of the thermal epilimnion. |
+| method_sample_code | character varying | N/A | A short and unique code associated with a description of a method of sampling for data (i.e., how the physical sample was collected in the field). |
+| method_sample_desc | character varying | N/A | A short description of the method used to sample the data (collect the data, in a field or lab environment). |
+| monitoring_location_name | character varying | N/A | Name of sampled or surveyed geographic location at the IISD Experimental Lakes Area field site. The name consists of: <location> or <location sublocation> or <location sublocation station>. Location is typically the lake number (each lake is named with a number, representing the lake's geographical watershed), sublocation typically specifies LA for "lake" (or a basin, e.g. NB - north basin, or other), and station is usually CB ("centre buoy" - at about the deepest point of the lake). Some names do not have all three parts since a broader area is in question (e.g. for bathymetry, the entire lake, not just the centre buoy). |
+| plan_therm_depth | numeric | metres | The planar depth at which the maximum rate of temperature decrease with respect to depth occurs. The rate of temperature decrease with respect to depth must be greater than or equal to 1 degree celcius per metre. |
+| profile_id | character varying | N/A | The ID for the profile that has been used to make the thermocline (plan_therm_depth) calculations. It is usually based on monitoring_location_name and date, but may include other distinguishing text as needed, to uniquely identify each profile (e.g. for extra or redone profiles, where they are kept in addition to the original profile, for specific scenarios). |
+| project_name | character varying | N/A | A name for a project that the data record is associated with (e.g. FOReSt). |
+| sample_num | character varying | N/A | For profiles done for chemistry profile sampling, this is a unique key in the format YYYYMMDD_XXX where XXX represents the chemistry sample ID. For recently updated records, this is most likely null. |
+| secchi_depth | numeric | metres | The depth at which the observer can no longer see the different quadrants of the Secchi disk, which is lowered into the water on the shaded side of the boat to measure water transparency. |
+| time | character varying | N/A | Time of field sampling in 24 hour and Central Time format (HH:MM). |
 | update_date | date | N/A | Date the record in the IISD-ELA Postgres Master Database table was most recently uploaded or modified. |
-| account | character varying | N/A | Username of IISD-ELA staff who added or most recently edited the data record in the postgres master database. This may be generated through bulk loads or manually updated as records are edited individually. |
 | version | numeric | N/A | The version number for a row of data is 1 when it is first added to a table, and increments by 1 every time the row is updated. |
+| water_colour_dominant | character varying | N/A | The apparent dominant color of the white quadrants of the Secchi disk at 1/2 the Secchi depth. For example, for blue-green, green is the dominant color described as having a hint of blue. |
+| water_colour_secondary | character varying | N/A | Descriptor for the apparent dominant color of the white quadrants of the Secchi disk at 1/2 the Secchi depth. For example, for blue-green, blue is the descriptive secondary color, and green is the dominant color described as having a hint of blue. |
+| wave_height_lower | integer | centimetres | Trough height, in centimeters, for water wave. |
+| wave_height_range | integer | centimetres | Water wave height, in centimeters, calculated by subtracting lower height from upper height. |
+| wave_height_upper | integer | centimetres | Crest height, in centimeters, for water wave. |
+| wind_direction | character varying | N/A | Wind direction determined by pointing a compass arrow into the wind and recorded in relation to the 4 cardinal points (N, NE, ENE). |
+| wind_present | boolean | N/A | Whether wind was present (TRUE) or not (FALSE). Corresponds to the other wind parameters (should only be FALSE if speed was null or 0, and direction was null). |
+| wind_speed_lower_km_h | numeric | kilometres per hour | The minimum wind speed, in kilometres per hour, measured over a thirty-second period. |
+| wind_speed_upper_km_h | numeric | kilometres per hour | The maximum wind speed, in kilometers per hour, measured over a thirty-second period. |
+| year | double precision | N/A | Year that the sample was taken, in Central Time and in YYYY format. |
+
 
 ## Additional Notes on Certain Columns
 
