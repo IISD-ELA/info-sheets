@@ -66,40 +66,41 @@ In late January 2024, the two Maestro<sup>3</sup> units had pH sensors added to 
 ## Column Definitions Table
 
 | **column name (alphabetical)** | **data type** | **unit** | **definition** |
-|----|----|----|----|
+|---|---|---|---|
+| account | character varying | N/A | Username of IISD-ELA staff who added or most recently edited the data record in the postgres master database. This may be generated through bulk loads or manually updated as records are edited individually. |
+| chla_ug_l1 | numeric | µg/L using the Seapoint Fluorometer, volts using the Turner Cyclops 7 | Chlorophyll α concentration in water. |
+| collected_by | character varying | N/A | Initials for primary person who collected the sample or data in the field (i.e. who did the field work?), or the name of the crew that collected the data (e.g., 'hydrolim crew') |
+| comments | character varying | N/A | Remarks about the record or its collection. |
+| cond_spec_us_cm1 | numeric | µS/cm2 | Specific conductivity of water. |
+| cond_us_cm1 | numeric | µS/cm2 | Conductivity of water. |
 | dataset_code | character varying | N/A | A three character code made up of upper case letters and numbers unique for each dataset in ref_dataset. Should always start with a letter and may or may not end with a number. Used as a short consistent abbreviation for the dataset, whereas dataset_name is longer and may be changed and refined over time. |
 | dataset_name | character varying | N/A | Name of the dataset from ref_dataset- a collection of data to which several individual data records (rows) belong. This is mainly used within IISD-ELA to define groups of data across different research fields, but can also serve as a descriptive contextual definition within and outside of IISD-ELA data users. Internal database users should compare "dataset" against "data type" which is a broader category of classification. |
-| profile_id | character varying | N/A | For limnology profiles, profile_id is defined as \[location name\] \[profiling date\] \[any applicable qualifiers\] (e.g., \[114 LA CB\] \[2023-03-02\] \[Extra\]). The qualifiers noted in profile_id are either 'Extra' (extra profile), 'Redo' (redone profile), or 'Extra for Chem' (extra profile done for chem data specifically). |
-| monitoring_location_name | character varying | N/A | Name of sampled or surveyed geographic location at the IISD Experimental Lakes Area field site. The name consists of: \<location\> or \<location sublocation\> or \<location sublocation station\>. Location is typically the lake number (each lake is named with a number, representing the lake's geographical watershed), sublocation typically specifies LA for "lake" (or a basin, e.g. NB - north basin, or other), and station is usually CB ("centre buoy" - at about the deepest point of the lake). Some names do not have all three parts since a broader area is in question (e.g. for bathymetry, the entire lake, not just the centre buoy). |
 | date | date | N/A | Date of sampling in Central Time and ISO format (YYYY-MM-DD). |
-| time_sample | 24hr time | N/A | Time of field sampling in 24 hour and Central Time format (HH:MM:SS) |
-| depth_m | numeric | metres | A depth from the surface of the water, in metres. |
 | depth_bin_m | numeric | metres | A discrete binned depth from the surface of the water, in metres. Typically this is a value derived from an original depth value using certain rounding rules. Check the info sheet for further details on how this is calculated. Binned depths are provided for convenience when wrangling data, such as to standardize depths to be able to compare between multiple profiles. |
-| temp_c | numeric | degrees celsius | Temperature in degrees celsius, of water. |
-| cond_us_cm1 | numeric | µS/cm2 | Conductivity of water. |
-| cond_spec_us_cm1 | numeric | µS/cm2 | Specific conductivity of water. |
-| oxygen_mg_l1 | numeric | mg/L | Oxygen concentration in water. |
-| oxygen_saturation_pct | numeric | percent | Oxygen saturation percent in water. |
-| chla_ug_l1 | numeric | µg/L using the Seapoint Fluorometer, volts using the Turner Cyclops 7 | Chlorophyll α concentration in water. |
-| ph | character varying | N/A | A measure of how basic or acidic the water is. The scale ranges from 0 to 14. 7 is neutral, less than 7 is increasingly more acidic, greater than 7 is increasingly more basic. |
+| depth_m | numeric | metres | A depth from the surface of the water, in metres. |
 | gear_type_code | character varying | N/A | A three-digit code that refers to a specific gear type, typically starting with two capital letters and ending with one number. |
 | gear_type_desc | character varying | N/A | A short description of the type of gear (equipment used for sampling or surveying). |
-| optode | numeric | N/A | Serial number of the optode used for limnology profiling |
-| qa_level | character varying | N/A | A code representing a degree of quality control conducted on the data. (Ideally each level is defined in more detail in each Info Sheet, but this is a work in progress.) |
-| collected_by | character varying | N/A | Initials for primary person who collected the sample or data in the field (i.e. who did the field work?), or the name of the crew that collected the data (e.g., 'hydrolim crew') |
 | method_sample_code | character varying | N/A | A short and unique code associated with a description of a method of sampling for data (i.e., how the physical sample was collected in the field). |
 | method_sample_desc | character varying | N/A | A short description of the method used to sample the data (collect the data, in a field or lab environment). |
+| monitoring_location_name | character varying | N/A | Name of sampled or surveyed geographic location at the IISD Experimental Lakes Area field site. The name consists of: <location> or <location sublocation> or <location sublocation station>. Location is typically the lake number (each lake is named with a number, representing the lake's geographical watershed), sublocation typically specifies LA for "lake" (or a basin, e.g. NB - north basin, or other), and station is usually CB ("centre buoy" - at about the deepest point of the lake). Some names do not have all three parts since a broader area is in question (e.g. for bathymetry, the entire lake, not just the centre buoy). |
+| optode | numeric | N/A | Serial number of the optode used for limnology profiling |
+| oxygen_mg_l1 | numeric | mg/L | Oxygen concentration in water. |
+| oxygen_saturation_pct | numeric | percent | Oxygen saturation percent in water. |
+| ph | character varying | N/A | A measure of how basic or acidic the water is. The scale ranges from 0 to 14. 7 is neutral, less than 7 is increasingly more acidic, greater than 7 is increasingly more basic. |
 | ph_absdiff | character varying | N/A | The difference in instantaneous pH values measured every 5 seconds. As long as pH measurements remain less than 0.04 different between measurements, pH is considered ‘stable’ and allows the sonde sampling device's ‘stable time’ counter to increment upwards. This could be used as an indicator of whether pH was stable or not when the value was recorded, so could be useful if there are concerns over specific values. |
-| ph_ignored | boolean | N/A | This has to do with how samples are collected by the sonde device in the lake, and implies a level of in/accuracy for the associated pH value. Occasionally this field has '-1', meaning 'true' i.e. pH is ignored, even when the pH is calibrated. When pH is ignored, the program only relies on oxygen to determine when conditions are stable and doesn't wait for pH to be stable before writing data points in the summary table. |
 | ph_calibrated | boolean | N/A | Whether the pH sensor on the sonde device was calibrated at the time of sampling. TRUE means yes, the sensor was calibrated, and the pH value should be reliable and accurate. FALSE means the pH sensor was not calibrated at the time of sampling, so the pH value is suspect and probably should not be used. Those values are flagged in our master database table and excluded from the view (typically not sent to data users, but available on request). |
-| researcher_code | integer | N/A | A code that refers to a specific researcher (individual person, or group in some cases) associated with the record in question. |
-| researcher_name | text | N/A | Name of a researcher (individual person, or group in some cases) associated with the record in question. |
+| ph_ignored | boolean | N/A | This has to do with how samples are collected by the sonde device in the lake, and implies a level of in/accuracy for the associated pH value. Occasionally this field has '-1', meaning 'true' i.e. pH is ignored, even when the pH is calibrated. When pH is ignored, the program only relies on oxygen to determine when conditions are stable and doesn't wait for pH to be stable before writing data points in the summary table. |
+| profile_depth_id | character varying | N/A | For limnology profiles, profile_depth_id is defined as [location name] [profiling date] [depth (not depth bin)] [any applicable qualifiers] (e.g., [442 LA CB] [1989-09-07] [Depth: 12 m] [Extra]). Applicable qualifiers that would be noted in profile_depth_id are either 'Extra' (extra profile), 'Redo' (redone profile), or 'Extra for Chem' (extra profile done for chem data specifically). Other qualifiers are exluded from the ID, and usually no qualifier is included. |
+| profile_id | character varying | N/A | For limnology profiles, profile_id is defined as [location name] [profiling date] [any applicable qualifiers] (e.g., [114 LA CB] [2023-03-02] [Extra]). The qualifiers noted in profile_id are either 'Extra' (extra profile), 'Redo' (redone profile), or 'Extra for Chem' (extra profile done for chem data specifically). |
 | project_code | character varying | N/A | A short and unique code associated with a project (e.g. the FOReSt project has code F01). |
 | project_name | character varying | N/A | A name for a project that the data record is associated with (e.g. FOReSt). |
+| qa_level | character varying | N/A | A code representing a degree of quality control conducted on the data. (Ideally each level is defined in more detail in each Info Sheet, but this is a work in progress.) |
 | qualifiers | character varying | N/A | Qualifier code(s) conveying specific information about the record. See Info Sheet table for more information. (“Reference tables” section below) |
-| comments | character varying | N/A | Remarks about the record or its collection. |
+| researcher_code | integer | N/A | A code that refers to a specific researcher (individual person, or group in some cases) associated with the record in question. |
+| researcher_name | text | N/A | Name of a researcher (individual person, or group in some cases) associated with the record in question. |
+| temp_c | numeric | degrees celsius | Temperature in degrees celsius, of water. |
+| time / time_sample | 24hr time | N/A | Time of field sampling in 24 hour and Central Time format (HH:MM:SS) |
 | update_date | date | N/A | Date the record in the IISD-ELA Postgres Master Database table was most recently uploaded or modified (YYYY-MM-DD). |
-| account | character varying | N/A | Username of IISD-ELA staff who added or most recently edited the data record in the postgres master database. This may be generated through bulk loads or manually updated as records are edited individually. |
 | version | integer | N/A | The version number for a row of data is 1 when it is first added to a table, and increments by 1 every time the row is updated. |
 
 
