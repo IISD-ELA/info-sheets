@@ -99,7 +99,7 @@ In late January 2024, the two Maestro<sup>3</sup> units had pH sensors added to 
 | researcher_code | integer | N/A | A code that refers to a specific researcher (individual person, or group in some cases) associated with the record in question. |
 | researcher_name | text | N/A | Name of a researcher (individual person, or group in some cases) associated with the record in question. |
 | temp_c | numeric | degrees celsius | Temperature in degrees celsius, of water. |
-| time / time_sample | 24hr time | N/A | Time of field sampling in 24 hour and Central Time format (HH:MM:SS) |
+| time / time_sample | 24hr time | N/A | Time of field sampling in 24 hour, Central Standard Time (UTC-6), HH:MM format. |
 | update_date | date | N/A | Date the record in the IISD-ELA Postgres Master Database table was most recently uploaded or modified (YYYY-MM-DD). |
 | version | integer | N/A | The version number for a row of data is 1 when it is first added to a table, and increments by 1 every time the row is updated. |
 
