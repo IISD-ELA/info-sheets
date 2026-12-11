@@ -1,6 +1,6 @@
 # PAR and Light Attenuation (Kd) Information Sheet
 **Authors:** Ken Sandilands, Paul Fafard  
-**Last Updated:**  2026-07-15 by chaydata
+**Last Updated:**  2026-12-11 by chay-iisd-ela
 
 ## General
 
