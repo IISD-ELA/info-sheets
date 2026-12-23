@@ -20,12 +20,13 @@ Clicking a link below will bring you to the respective infosheet, otherwise feel
 
 ### Physical Limnology
 - [Bathymetry](physical-limnology/bathymetry.md)
+- [Field Observations](physical-limnology/field-obs.md)
 - [Ice Phenology](physical-limnology/ice-phenology.md)
 - [Ice Thickness](physical-limnology/ice-thickness.md)
-- [Lake Sampling and Field Observations](physical-limnology/lake-sampling-and-field-obs.md)
+- [Lake Sampling (for chem + phyto)](physical-limnology/lake-sampling.md)
 - [Lake Temperature (Surface and Strings)](physical-limnology/lake-temp.md)
-- [PAR and Kd (Light Attenuation)](physical-limnology/par-kd.md)
-- [Profiles of Lakes (from Multiparameter Sondes and Historical Methods)](physical-limnology/profiles.md)
+- [PAR Profiles and Kd (Light Attenuation Coefficient)](physical-limnology/par-kd.md)
+- [Profiles for Temperature, Oxygen, Conductivity, and other parameters (from Multiparameter Sondes and Historical Methods)](physical-limnology/profiles-temp-oxy-cond-other.md)
 
 ### Hydrology
 - [Stream Flows, Lake Levels, Stream Temperature, and Station Information](hydrology/flows-levels-stations.md)
@@ -57,11 +58,13 @@ Below shows how the repository is set up, with each info sheet found under its c
     │   └── wind.md
     ├── physical-limnology/
     │   ├── bathymetry.md
+    │   ├── field-obs.md
     │   ├── ice-phenology.md
     │   ├── ice-thickness.md
+    │   ├── lake-sampling.md
+    │   ├── lake-temp.md
     │   ├── par-kd.md
-    │   ├── profiles.md
-    │   └── surface-temp.md
+    │   └── profiles-temp-oxy-cond-other.md
     ├── hydrology/
     │   └── flows-levels-temp-stations.md
     ├── chemistry/
