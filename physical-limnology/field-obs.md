@@ -1,4 +1,4 @@
-# Lake Sampling and Field Observations: Physical Limnology information Sheet
+# Physical Limnology - Field Observations - Information Sheet
 **Authors:** Ken Sandilands; Paul Fafard  
 **Last Updated:**  2026-12-23 by chay-iisd-ela
 
