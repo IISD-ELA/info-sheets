@@ -1,10 +1,12 @@
-# Limnology Profiles (Multiparameter Sondes and Historical Methods) – Information Sheet
+# Limnology Profiles — Information Sheet<br><p style="font-size:22px; "><i>(Multiparameter Sondes and Historical Methods; for</i><br><i>Temperature, Oxygen, Conductivity, and Other Parameters)</i></p>
 **Authors:** Ken Sandilands; Paul; Chris Hay  
-**Last Updated:**  2026-12-11 by chay-iisd-ela
+**Last Updated:**  2026-12-23 by chay-iisd-ela
 
 ## Contents
 - [General](#general)
-  * [Background](#background)
+  * [Datasets and Parameters](#datasets-and-parameters)
+  * [Info sheet background and caveats](#info-sheet-background-and-caveats)
+  * [Dataset background (historical to present-day)](#dataset-background-historical-to-present-day)
 - [Data Dictionary](#data-dictionary)
   * [Column Definitions Table](#column-definitions-table)
   * [Additional notes on certain columns](#additional-notes-on-certain-columns)
@@ -13,6 +15,14 @@
 - [Methods](#methods)
   * [Sampling](#sampling)
   * [Processing](#processing)
+    * [Data processing performed by the CR1000 and CR350](#data-processing-performed-by-the-cr1000-and-cr350)
+    * [Specific conductivity calculation](#specific-conductivity-calculation)
+    * [Dissolved oxygen saturation percent calculation](#dissolved-oxygen-saturation-percent-calculation)
+    * [Thermocline calculation](#thermocline-calculation)
+    * [Stratification layer calculations](#stratification-layer-calculations)
+    * [Quality control and issue flagging](#quality-control-and-issue-flagging)
+    * [Average vs. Instantaneous Values](#average-vs-instantaneous-values)
+    * [Temperature Profiles](#temperature-profiles)
 - [Gear / Instrumentation](#gear--instrumentation)
   * [Temperature Probes](#temperature-probes)
   * [CR1000 logger box](#cr1000-logger-box)
@@ -24,24 +34,43 @@
   * [RBRcoda3 ODO (fast) sensor](#rbrcoda3-odo-fast-sensor)
   * [YSI probes](#ysi-probes)
 - [References](#references)
+- [Appendix](#appendix)
 
 
-# General
+## General
+
+### Datasets and Parameters
+
+This info sheet corresponds with two datasets:
+* Profiles for temperature, oxygen, conductivity, and other parameters
+  * That is, **water temperature**, **dissolved oxygen**, and **conductivity**
+  * **Chlorophyll-a** and **pH** sensors are also included on the sondes and values are collected in recent years, but as of writing, both are still being calibrated and cross-compared, before being usable for scientific analysis purposes and suitable to share publicly
+  * This dataset also includes derived (calculated) values for **oxygen saturation percent** and **specific conductivity**
+* Calculated stratification parameters
+  * That is, **thermocline**, **epilimnion** (multiple methods), **metalimnion**, and **hypolimnion**
+  * As of writing, this dataset is still included with the "field observation" dataset (secchi depth and other parameters), but efforts are underway to separate it and more closely connect it with the profiles dataset from which the values are calculated.
+
+Related datasets treated separately:
+* **PAR profiles** and **Kd** (Photosynthetically Active Radiation and diffuse/light attenuation coefficient)
+  * The PAR profiles are currently actually collected at the same time with the same equipment as the temperature, oxygen, and conductivity profiles described here, but regardless are stored in a separate data table and have a separate info sheet.
+* **Field observations aka limnology observations**
+  * This includes **secchi dept**h and other parameters like **air temperature**, **cloud cover**, **wave height**, **comments (e.g. smoky air)**, and **other parameters**, all observed while on the boat on the lake at the time of collecting profiles and water samples (water samples for analysis for chemistry, phytoplankton, and zooplankton parameters).
+
+### Info sheet background and caveats
 
 This information sheet is intended as a data-users guide to the limnology profiles data. It includes a data dictionary as well as details on sampling methods, processing methods, and gear/instrumentation. This info sheet is based on a previous info sheet focused more specifically on RBRs. RBR data make up the majority of recent limnology profile data. Historically RBRs were not used at ELA as the technology did not yet exist, and in more recent years although RBRs are used, we also sometimes use other instruments as well for additional data collection. Some sections of this info sheet need some copy/edit work to better fit this broader context (profile data broadly, vs. RBRs specifically).
 
 The RBR info sheet (that this info sheet is based on) described the methods for operating the RBR XRX620 CTD+ multi-parameter probes and RBR Maestro<sup>3</sup> multi-channel loggers (RBRs). RBRs are used to collect data on multiple physical limnological parameters, listed under ‘Instrumentation’ below. These instruments are used in concert with Campbell Scientific CR1000 data loggers (for XRX620 CTD+) or Campbell Scientific CR350 (for Maestro<sup>3</sup>), which provide power to the RBRs and storage for the high-resolution data collected. This instrument setup is the standard used for the collection of temperature and oxygen profile data by the ELA HydroLim team. All active lakes (both LTER and experimental) are sampled by the HydroLim team each season.
 
-Data are offloaded from the data loggers using LoggerNet software. Profile data are stored and processed using AQUARIUS software, before being uploaded to the ELA master database.
+<!-- The following couple of sentences probably belong elsewhere, in the gear or methods section?Data are offloaded from the data loggers using LoggerNet software. Profile data are stored and processed using AQUARIUS software, before being uploaded to the ELA master database. -->
 
 <!-- This text was transferred from the original info sheet, maybe someone was starting a paragraph or table and never actually added it? This: \*\* These probes are integrated with the RBR. -->
 
-This dataset of profiles from sondes comes from a variety of sampling programs at IISD-ELA. Most of our profile data comes from regular sampling of reference lakes from our LTER program (Long-Term Ecological Research) and is collected by the hydrolim crew (with RBR sondes in recent years). Since 2017, data have also been collected with a YSI sonde for our BSM program (BroadScale Monitoring), which is conducted by fish crew staff on different, rarely-surveyed lakes each year. The BSM program has a data gap in 2020 and 2021 due to logistical constraints from the COVID pandemic, and the number of records varies year-to-year depending on the number of lakes surveyed and their depth. Prior to 2017, the fish crew also used YSI sondes to survey lakes used for specific projects (e.g. manipulated lakes). Various other survey efforts have been conducted over the years, but hydrolim LTER and fish crew BSM and project-related data are the main three sources of data, at least in recent years (2000 onward). 
+This dataset of profiles from sondes comes from a variety of sampling programs at IISD-ELA. Most of our profile data comes from regular sampling of reference lakes from our LTER program (Long-Term Ecological Research) and is collected by the HydroLiM crew (with RBR sondes in recent years). Since 2017, data have also been collected with a YSI sonde for our BSM program (BroadScale Monitoring), which is conducted by fish crew staff on different, rarely-surveyed lakes each year. The BSM program has a data gap in 2020 and 2021 due to logistical constraints from the COVID pandemic, and the number of records varies year-to-year depending on the number of lakes surveyed and their depth. Prior to 2017, the fish crew also used YSI sondes to survey lakes used for specific projects (e.g. manipulated lakes). Various other survey efforts have been conducted over the years, but HydroLiM LTER, fish crew BSM, and project-related data are the main three sources of data, at least in recent years (2000 onward). 
 
+### Dataset background (historical to present-day)
 
-## Background
-
-Over the years, the hydrolim lake profiles dataset progressed from including one parameter to several. In the early years of ELA (1968 into the 80s), profiles were collected with unknown gear equipment and only for temperature. In 1981 a man named Bob Flett started creating a temperature probe and the “Flett research meter” was used by ELA from 1982 to 2011.
+Over the years, the HydroLiM lake profiles dataset progressed from including one parameter to several. In the early years of ELA (1968 into the 80s), profiles were collected with unknown gear equipment and only for temperature. In 1981 a man named Bob Flett started creating a temperature probe and the “Flett research meter” was used by ELA from 1982 to 2011.
 
 From an email with Carol Kelly, a scientist who conducted research at IISD-ELA: (2024-10-07)
 
@@ -49,7 +78,7 @@ From an email with Carol Kelly, a scientist who conducted research at IISD-ELA: 
 
 Besides the Flett research meter, in the late 80s, a pocket thermometer and Brackner digital logger were introduced as additional options to collect temperature data.
 
-In 1999, ELA started using YSI devices to collect data for both temperature and oxygen. Some of the previous gear was still used, to also continue collecting just temperature. It is also important to note that although oxygen data are not available in the hydrolim profiles dataset until this point, oxygen profile data do exist for ELA lakes 1968 through 2015 (and later for lake 239) from the inclusion of dissolved oxygen as a parameter in the chemistry profiles dataset (obtained via Winkler titration method). Once RBR oxygen profiles were confirmed as high enough quality, dissolved oxygen was phased out from being measured for inclusion in the ELA chemistry dataset.
+In 1999, ELA started using YSI devices to collect data for both temperature and oxygen. Some of the previous gear was still used, to also continue collecting just temperature. It is also important to note that although oxygen data are not available in the HydroLiM profiles dataset until this point, oxygen profile data do exist for ELA lakes 1968 through 2015 (and later for lake 239) from the inclusion of dissolved oxygen as a parameter in the chemistry profiles dataset (obtained via Winkler titration method). Once RBR oxygen profiles were confirmed as high enough quality, dissolved oxygen was phased out from being measured for inclusion in the ELA chemistry dataset.
 
 In 2009 and 2010, two RBRs were purchased (SNs 18018 and 18033, respectively) to replace the Flett Research Mark II digital telethermometers used for lake sampling. RBR XRX620 CTD+ were chosen because they have a fast temperature sensor and can sample at a high frequency (6Hz). These multi-parameter probes can also accommodate additional sensors- the current array includes sensors for conductivity, temperature, depth, dissolved oxygen, and chlorophyll α. The dissolved oxygen sensor is an Aanderaa 4330F Oxygen Optode, and the chlorophyll α sensors are either a Seapoint Chlorophyll Fluorometer or a Turner Cyclops 7 Fluorometer.
 
@@ -61,15 +90,17 @@ In 2023, two RBR Maestro<sup>3</sup> (SNs 211416 and 211417) were purchased to r
 
 In late January 2024, the two Maestro<sup>3</sup> units had pH sensors added to them while in for calibration.
 
-# Data Dictionary
+## Data Dictionary
 
-## Column Definitions Table
+### Column Definitions
+
+#### Profiles Dataset (temperature, oxygen, conductivity, and other parameters)
 
 | **column name (alphabetical)** | **data type** | **unit** | **definition** |
 |---|---|---|---|
 | account | character varying | N/A | Username of IISD-ELA staff who added or most recently edited the data record in the postgres master database. This may be generated through bulk loads or manually updated as records are edited individually. |
 | chla_ug_l1 | numeric | µg/L using the Seapoint Fluorometer, volts using the Turner Cyclops 7 | Chlorophyll α concentration in water. |
-| collected_by | character varying | N/A | Initials for primary person who collected the sample or data in the field (i.e. who did the field work?), or the name of the crew that collected the data (e.g., 'hydrolim crew') |
+| collected_by | character varying | N/A | Initials for primary person who collected the sample or data in the field (i.e. who did the field work?), or the name of the crew that collected the data (e.g., 'HydroLiM crew') |
 | comments | character varying | N/A | Remarks about the record or its collection. |
 | cond_spec_us_cm1 | numeric | microsiemens per centimeter (µS/cm) | Specific conductivity of water. |
 | cond_us_cm1 | numeric | microsiemens per centimeter (µS/cm) | Conductivity of water. |
@@ -103,8 +134,40 @@ In late January 2024, the two Maestro<sup>3</sup> units had pH sensors added to 
 | update_date | date | N/A | Date the record in the IISD-ELA Postgres Master Database table was most recently uploaded or modified (YYYY-MM-DD). |
 | version | integer | N/A | The version number for a row of data is 1 when it is first added to a table, and increments by 1 every time the row is updated. |
 
+#### Derived Stratification Parameters
 
-## Additional notes on certain columns
+| **column name (alphabetical)** | **data type** | **unit** | **definition** |
+|---|---|---|---|
+| account | character varying | N/A | Username of IISD-ELA staff who added or most recently edited the data record in the postgres master database. This may be generated through bulk loads or manually updated as records are edited individually. |
+| calculated_epilimnion | numeric | metres | This is the deepest isothermal (i.e., a region where the rate of temperature decrease is less than 1°C/m) depth above the region where the rate of temperature decrease is greater than or equal to 1°C/m. If there are two regions where the rate of temperature decrease is greater than or equal to 1°C/m, this is the deepest isothermal depth above the deeper region of the two. This is calculated by an FME workbench rather than entered in the field. |
+| comments | character varying | N/A | Remarks about the record or its collection. |
+| dataset_code | character varying | N/A | A three-character code made up of upper-case letters and numbers unique for each dataset in ref_dataset. Should always start with a letter and may or may not end with a number. Used as a short consistent abbreviation for the dataset, whereas dataset_name is longer and may be changed and refined over time. |
+| dataset_name | character varying | N/A | Name of the dataset from ref_dataset, which is a collection of data to which several individual data records (rows) belong. This is mainly used within IISD-ELA to define groups of data across different research fields but can also serve as a descriptive contextual definition within and outside of IISD-ELA data users. Internal database users should compare "dataset" against "data type" which is a broader category of classification. |
+| date | date | N/A | Date of sampling in Central Time and ISO format (YYYY-MM-DD). |
+| epi_end_defn | character varying | N/A | 1 pct light if the integrated epilimnion sample end depth is defined as the depth of 1% surface PAR or "temperature" otherwise. |
+| epi_sample_end | numeric | metres | Either 0.5 m above the thermal epilimnion or the depth of 1% of surface PAR when the thermal epilimnion extends beyond this depth by at least 0.5 m. Check epi_end_defn to see which scenario applies. |
+| epi_sample_start | numeric | metres | Lake surface (zero-metre depth). |
+| false_epilimnion | numeric | metres | If there are two regions in the lake where the rate of temperature decrease is greater than or equal to 1°C/m, this is the deepest isothermal depth above the shallower region of the two (not a real epilimnion). This is calculated by an FME workbench rather than entered in the field. |
+| field_epilimnion | numeric | metres | For records in and after 2009, this is the last depth measured before a temperature change of greater than or equal to 1 degree Celsius per metre. This is calculated and entered in the field. |
+| gear_type_code | character varying | N/A | A three-digit code that refers to a specific gear type, typically starting with two capital letters and ending with one number. |
+| gear_type_desc | character varying | N/A | A short description of the type of gear (equipment used for sampling or surveying). |
+| met_sample_end | numeric | metres | The depth at which 1% of surface PAR occurs. |
+| met_sample_start | numeric | metres | The bottom of the thermal epilimnion. |
+| method_sample_code | character varying | N/A | A short and unique code associated with a description of a method of sampling for data (i.e., how the physical sample was collected in the field). |
+| method_sample_desc | character varying | N/A | A short description of the method used to sample the data (collect the data, in a field or lab environment). |
+| monitoring_location_name | character varying | N/A | Name of sampled or surveyed geographic location at the IISD Experimental Lakes Area field site. The name consists of: <location> or <location sublocation> or <location sublocation station>. Location is typically the lake number (each lake is named with a number, representing the lake's geographical watershed), sublocation typically specifies LA for "lake" (or a basin, e.g. NB - north basin, or other), and station is usually CB ("centre buoy" - at about the deepest point of the lake). Some names do not have all three parts since a broader area is in question (e.g. for bathymetry, the entire lake, not just the centre buoy). |
+| plan_therm_depth | numeric | metres | The planar depth at which the maximum rate of temperature decrease with respect to depth occurs. The rate of temperature decrease with respect to depth must be greater than or equal to 1 degree celcius per metre. |
+| profile_id | character varying | N/A | The ID for the profile that has been used to make the thermocline (plan_therm_depth) calculations. It is usually based on monitoring_location_name and date, but may include other distinguishing text as needed, to uniquely identify each profile (e.g. for extra or redone profiles, where they are kept in addition to the original profile, for specific scenarios). |
+| update_date | date | N/A | Date the record in the IISD-ELA Postgres Master Database table was most recently uploaded or modified. |
+| version | numeric | N/A | The version number for a row of data is 1 when it is first added to a table, and increments by 1 every time the row is updated. |
+
+### Additional notes on certain columns
+
+#### Profiles Dataset (temperature, oxygen, conductivity, and other parameters)
+
+**chla and ph-related columns**
+
+As of writing, although chlorophyll-a and pH are collected, the data values have not been cross-compared with the chemistry dataset and so are not suitable to use or share publicly. Regardless we still include these columns in the above data dictionary for our internal and future reference.
 
 **cond_us_cm1 and cond_spec_us_cm1**
 
@@ -360,9 +423,21 @@ Round to nearest 1.0 if difference is<br />
 </tbody>
 </table>
 
-## Reference tables
+#### Derived Stratification Parameters
 
-### Qualifiers
+**epilimnion_depth**
+
+If we look at the temperature change rates with respect to depth for some records, we may find **false epilimnions**. Once lakes have stratified, an extra layer of warm water develops within the normal epilimnion if it's been hot calm weather. The surface water (perhaps up to a few metres) warms up but doesn't mix with the rest of the epilimnion, and so you get a drop in temp (sometimes more than 1C/m) occurring in the middle of the normal the epilimnion. If you keep going deeper, the temperature stabilizes again, then drops again at the true thermocline within the metalimnion. These false epilimnions can look like the bottom of the epilimnion and could have a drop that appears to be a thermocline, but this is temporary and will disappear the next time it is windy. The values in this column account for false epilimnion cases and are hence all true epilimnions.
+
+Epilimnion depth depends on depth resolution. Some instruments may have a depth resolution of every metre or every half metre or more. Although this does not affect how the epilimnion is defined, it does affect the numerical value of the epilimnion depth.
+
+**plan_therm_depth**
+
+Thermocline depth depends on depth resolution. Some instruments may have a depth resolution of every metre or every half metre or more. Although this does not affect how the thermocline is defined, it does affect the numerical value of the thermocline depth.
+
+### Reference tables
+
+#### Qualifiers
 
 | **Qualifier** | **Meaning** |
 |----|----|
@@ -370,22 +445,22 @@ Round to nearest 1.0 if difference is<br />
 | Chla_Maxed | This means that the fluorometer was reading the maximum amount of Chla, so the actual Chla value is likely beyond the range of the sensor. Note that this may also happen when the sensor doesn’t autorange (switch to the proper gain). |
 | Chla_error | Error with the fluorometer (chlorophyll sensor). |
 | ERROR | Some other error which should have a comment also |
-| Extra_RBR_profile | Indicates that this is an extra, non-scheduled RBR profile. This is for situations when hydrolim crew used the RBR but not as part of the regular sampling. In these cases, there probably isn’t chemistry data collected at the same time. |
+| Extra_RBR_profile | Indicates that this is an extra, non-scheduled RBR profile. This is for situations when HydroLiM crew used the RBR but not as part of the regular sampling. In these cases, there probably isn’t chemistry data collected at the same time. |
 | Instantaneous | This is when the Campbell datalogger was not recording properly and stable data points are picked out manually from the raw data output from the RBR. These data points are instantaneous values rather than average values from the datalogger. |
 | MISSING | Might be used if some of the other non oxygen parameters are missing, also applies to other datasets |
 | Optode_cap_left_on | Indicates that the cap was left on the oxygen sensor, so values are meaningless and have been deleted. |
 | Oxygen_Sensor_Error | A problem with the oxygen sensor, no oxygen data are available. |
 | RBRprofile_Redo | Indicates that this is a redone profile due to the something going wrong with the original profile (an error or malfunction). The sampling crew went back and collected this “redo” profile. In these cases there probably isn’t chemistry data. |
 
-## Domains
+### Domains
 
-All date fields (activity_end_date, activity_start_date, and update_date) include year, month, and day in ISO 8601 format (YYYY-MM-DD).
+All date fields include year, month, and day in ISO 8601 format (YYYY-MM-DD).
 
 Many of the metadata-related columns are derived from internal lookup tables of a restricted list of values (dataset_name, method_sample_description…).
 
-# Methods
+## Methods
 
-## Sampling
+### Sampling
 
 **RBR XRX620 CTD+ and CR1000**
 
@@ -417,19 +492,11 @@ If an RBR is out of service, various models of YSI dissolved oxygen meters have 
 
 Older profiles (prior to 2015) collected with ‘YSI’ as the method in field notes used a YSI model 550A, which is a membrane style probe to measure oxygen. Since 2016, the YSI used in place would have been the ‘Fish ProODO’ SN 15C101455, and since 2019, the ‘General Use ProSolo’ SN 19E100110 was used. These ProODO and ProSolo YSI units are optical rather than membrane-based, and are maintained by the Fish crew and HydroLim crew, respectively. In field notes, method records should indicate which specific YSI was used, however this has not always been the case. These time periods can give an idea of which YSI was used over time.
 
-## Processing
+### Processing
 
-### Data processing performed by the CR1000 and CR350
+#### Data processing performed by the CR1000 and CR350
 
 The RBR sensors read data at 6 Hz (i.e. 6 times per second). The CR1000 and CR350 are programmed to store the raw RBR data each second, as well as one data record for each depth once the sensors have stabilized. Since the Aanderaa Optode is the slowest sensor, the oxygen data is used to determine when the data is stable. The logger compares the current oxygen and depth values to the values 8 seconds previous, and if the absolute difference is less than 0.1 mg/L and 0.1 m, respectively, the data is considered ‘stable’. Once 10 seconds of continuously stable data are collected the average is calculated over the 10 seconds and stored. All data is obtained on the downcast. Any data collected on the upcast is discarded during post-processing.
-
-**Specific conductivity calculation**
-
->$$
->\text{Specific Conductivity} = \frac{\text{Conductivity}}{1 + \left(0.0191 \times (\text{Temperature} - 25)\right)}
->$$
->
->Specific conductivity is standardized to 25°C to match the conductivity as measured by the IISD-ELA chemistry lab.
 
 **Depth measurement calculation**
 
@@ -447,7 +514,16 @@ The RBR sensors read data at 6 Hz (i.e. 6 times per second). The CR1000 and CR35
 >
 >Note that because the atmospheric pressure is not set in the software preferences when the RBR logger is started each day, the depths recorded in the raw RBR logger data are incorrect. If you are using the raw 6hz data from the RBR, you must take this into account.
 
-**Dissolved oxygen saturation calculation**
+#### Specific conductivity calculation
+
+>$$
+>\text{Specific Conductivity} = \frac{\text{Conductivity}}{1 + \left(0.0191 \times (\text{Temperature} - 25)\right)}
+>$$
+>
+>Specific conductivity is standardized to 25°C to match the conductivity as measured by the IISD-ELA chemistry lab.
+>This is calculated later, using the data values collected in the field.
+
+#### Dissolved oxygen saturation percent calculation
 
 >Percent saturation of oxygen is calculated using the following formula:
 >
@@ -459,8 +535,45 @@ The RBR sensors read data at 6 Hz (i.e. 6 times per second). The CR1000 and CR35
 >
 >Results from this calculation match oxygen solubility tables such as <http://water.usgs.gov/owq/FieldManual/Chapter6/6.2.4.pdf>  
 
+#### Thermocline calculation
 
-### Quality control and issue flagging
+There are multiple ways to calculate thermocline, so it is important to know how we calculate ours. If a different method is desired, the unprocessed profile data can be used. We may provide other pre-calculated thermocline values using other methods in future, such as from RLakeAnalyzer.
+
+The **thermocline** is defined as the plane of maximum rate of decrease of temperature with respect to depth, i.e. the depth at which the greatest rate of temperature decrease occurs in the lake.
+
+\*\*An example temperature profile is included in the **appendix** for reference\*\*
+
+#### Stratification layer calculations
+
+The last depth interval that has less than 0.25 ºC change from the previous 0.25 metre interval represents the bottom of the thermal **epilimnion**.
+
+Our lake-sampling info sheet helps to explain our definitions of layers in the context of collecting integrated water samples:
+
+>Integrated epilimnion samples (**EPI**) are collected starting from the lake surface to 0.5 m above the bottom of the thermal epilimnion, or to the depth of 1% of surface PAR when the thermal epilimnion extends beyond this depth by at least 0.5 m.
+>
+>The thermal epilimnion has stable temperature throughout, with changes in temperature of less than 1 ºC / 1 m increase in depth. The bottom of the thermal epilimnion is defined as the shallowest depth with a stable temperature, after which a temperature change of ≥ 0.25 ºC occurs within a 0.25 m increase in depth. An example can be found under ‘Definition of thermal epilimnion’ below.
+>
+>Integrated metalimnion samples (**META**) are collected between the bottom of the thermal epilimnion and the depth at which 1% of surface PAR occurs. When the thermal epilimnion extends beyond the depth of 1% of surface PAR, no integrated metalimnion sample is collected. When taking a META sample, the inlet tube is closed off using the clamping mechanism before entering the water, and later opened via a messenger weight when at the proper depth. In this way, epilimnetic water is not inadvertently sampled as the sampler descends to the proper sampling depth of the metalimnion.
+
+*<u>Definition of Thermal Epilimnion</u>*
+
+Up to 1990, the epilimnion depth was defined based on thermal (not light) properties, as an average of the last measured depth where there is a less than 1°C/m change, and the first measured depth after a greater than 1°C/m change.
+
+As of 1991, the definition was changed to the last whole metre before a change of ≥1°C/m (Cruikshank, 1994).
+
+E.g.
+
+<img src="./attachments/epi_explanation.png" width = 500 />
+
+Before 1991, the thermal epilimnion depth would be recorded as **2.875 m** (average of 2.75 m and 3.0 m).
+
+After 1991, the thermal epilimnion depth in the example would be recorded as **2.0 m** (the last whole metre interval before the temperature decline) and epilimnion integrated sampling would be from 0 - 2 m. This creates a problem since part of the integrated metalimnion sample could contain epilimnetic water in cases where the actual thermal epilimnion depth is deeper than a whole metre.
+
+Using the example above, if sampling occurred before 1991, the metalimnion sample would be taken from 3 m to 1% light depth. However, if sampling occurred after 1991, the metalimnion sample would be from 2 m to 1% light depth, which could incorporate epilimnion water. If the true thermal epilimnion depth had been 2 m, then the metalimnion sample would not contain epilimnetic water.
+
+Since 2009, the definition of the thermal epilimnion depth was changed to be defined as the last depth measured before a temperature change of ≥1 °C/m (i.e. 0.25 ºC/0.25 m). In the example above, the thermal epilimnion depth would be 2.75 m based on the current definition.
+
+#### Quality control and issue flagging
 
 Data from recent years (as of writing, 2023 onward) underwent automatic quality control to flag values with issues. This happens behind the scenes, before data users (you) receive data to work with. Internally, in our database table we keep all original values and indicate if there is an issue with each value via flagging column, one for each parameter (e.g., temperature: temperature quality issue flag, dissolved oxygen: dissolved oxygen quality issue flag…). However, externally, for data users, we send the data from a “view” (a type of database table), which is based on the table but converts any flagged parameters to null. You may disagree with our filtering criteria (below) in which case you can specially request the table data without values nullified. Most data users only want “good” data, and a more simplified table to work with, hence our using this system.
 
@@ -485,11 +598,11 @@ We have also applied quality issue flags on a case-by-case basis given internal 
  * Chla sensor was not calibrated for RBR2 in 2024, so all those records where chla was not null were flagged (done on 2025-11-10).
 
 
-### Average vs. Instantaneous Values
+#### Average vs. Instantaneous Values
 
 Data collected by the RBR is an average of 10 seconds worth of readings, however, temperature profile data from the Physical Limnology section of the ELA data retriever are in fact, manual readings from the keypad display written down into the field book once the CR1000 has stored a record (i.e. after a beep). Logged RBR temperature data is an average and so won’t be exactly the same as the temperature profile data, which is an instantaneous reading.
 
-### Temperature Profiles
+#### Temperature Profiles
 
 Note that this section was copied directly from the lim obs Info Sheet, so needs some editing and updating to fit here. We need to remove references to the “Retriever” (which no longer exists) and to things that are in the field obs / lim obs data (not in the profiles data).
 
@@ -503,21 +616,21 @@ Temperature profile data is used to determine the appropriate sampling depth for
 
 \*Data from the RBR appear in two places on the ELA data retriever: 1) Physical Limnology – Water Temperature profiles (RBR Collection Method), and 2) Multi-Parameter Field Instruments. These two data sets may not match. Data in the Water Temp Profiles section are **instantaneous** values recorded in the field after the probe has stabilized, however, data under Multi-parameter Field Instruments is the actual logger data, which is an **average** over 10 seconds after the probe stabilized (See RBR Information Sheet).
 
-# Gear / Instrumentation
+## Gear / Instrumentation
 
-## Temperature Probes
+### Temperature Probes
 
 Montedoro-Whitney thermisters (models TC-5A and TC-5C) were used to measure temperature profiles from 1968 to 1983. Flett Research Mark II digital telethermometers were used from 1984 to 2009. The RBR XRX620 was used from temperature profiles from 2010 onward. Starting in 2023, RBR Maestro<sup>3</sup> are used in place of RBR XRX620 when possible.
 
-## CR1000 logger box
+### CR1000 logger box
 
 Campbell Scientific CR1000 data logger and power supply for RBR XRX620 CTD+ multiparameter probes.
 
-## RBR XRX620 CTD+
+### RBR XRX620 CTD+
 
 Multiparameter probe with depth, temperature, and conductivity sensors built in.
 
-## Aanderaa Oxygen Optode 4330F
+### Aanderaa Oxygen Optode 4330F
 
 Sensor for determination of dissolved oxygen concentration, on XRX620 CTD +.
 
@@ -531,7 +644,7 @@ Aanderaa Oxygen Optode 4330F Specifications sheet:
 
 <img src="./attachments/specs_aanderaa_oxygen_optode_4330F.png" width = 800 />
 
-## Seapoint Chlorophyll Fluoromoeter
+### Seapoint Chlorophyll Fluoromoeter
 
 Sensor for determination of chlorophyll α concentration, on XRX620 CTD+.
 
@@ -571,21 +684,21 @@ Sensor for determination of chlorophyll α through voltage signal and subsequent
 
 <img src="./attachments/specs_chlorofluoro.png" width = 300 />
 
-## CR350 logger box
+### CR350 logger box
 
 Campbell Scientific CR350 data logger and power supply for Maestro<sup>3</sup> multi-channel loggers.
 
-## RBR Maestro<sup>3</sup>
+### RBR Maestro<sup>3</sup>
 
 multi-channel logger with conductivity\*, temperature\*, depth\* (pressure), optical dissolved oxygen\* (RBR coda<sup>3</sup>), chlorophyll α (Turner), PAR (Licor), and pH. \* = built in to RBR
 
 <img src="./attachments/rbr_maestro_3_pg1.png" width = 1000 />
 
-## RBRcoda3 ODO (fast) sensor
+### RBRcoda3 ODO (fast) sensor
 
 <img src="./attachments/rbr_pg2.png" width = 1000 />
 
-## YSI probes
+### YSI probes
 
 non-logging temperature and oxygen meters. Various models have been used over the years in place of an RBR if the RBR is out of service for any reason.
 
@@ -593,6 +706,14 @@ YSI ProSolo Datasheet:
 
 <img src="./attachments/specs_ysi.png" width = 1000 />
 
-# References
+## References
 
 None yet
+
+## Appendix
+
+<img src="./attachments/temp_profile_explanation.png" width = 500 />
+
+*Temperature profile outlining where depth interval changes occur based on current sampling methods.*
+
+In the example above, the epilimnion depth is 1.5 m and the thermocline depth is 3.875 m (assumed to be half way between 3.75 m and 4.0 m where the maximum temperature drop occurs.
